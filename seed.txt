@@ -1,0 +1,7 @@
+In February 2026 we hired 3 freelancers in a hurry for the mobile app. Result: bad. Code quality was poor and we spent Rs 2 lakh on fixes. Lesson: test freelancers with a small paid task first.
+In April 2026 we moved our database from Firebase to Postgres without a backup plan. Result: bad. We lost 6 hours of orders. Lesson: always take a full backup before moving data.
+In May 2026 we gave a 20 percent Diwali pre-booking discount to 50 shops. Result: good. 35 shops stayed after the offer ended.
+In June 2026 we spent Rs 50,000 on Instagram ads for 2 weeks. Result: bad. Only 12 sign-ups. WhatsApp group referrals gave 140 sign-ups for free.
+In July 2026 we changed the app name without telling shopkeepers. Result: bad. 30 percent of users thought it was a fake app. Lesson: announce big changes one week early on WhatsApp.
+In August 2026 we added Telugu and Hindi voice support. Result: good. Daily use went up by 40 percent.
+In September 2026 we skipped customer calls to ship features faster. Result: bad. We built a feature nobody used.

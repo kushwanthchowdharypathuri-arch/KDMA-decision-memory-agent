@@ -1,0 +1,19 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Decision Memory</title>
+<style>
+body{font-family:sans-serif;margin:0;padding:16px;background:#0f172a;color:#e2e8f0}
+h1{font-size:22px}
+textarea{width:100%;box-sizing:border-box;height:80px;border-radius:8px;padding:8px;font-size:16px}
+button{padding:10px 16px;margin:8px 8px 8px 0;border:0;border-radius:8px;font-size:16px;background:#38bdf8}
+.box{background:#1e293b;border-radius:10px;padding:12px;margin-top:12px;white-space:pre-wrap}
+.no{border-left:4px solid #f87171}.yes{border-left:4px solid #4ade80}
+</style></head><body>
+<h1>Decision Memory Agent</h1>
+<textarea id="t" placeholder="Type an idea or a decision..."></textarea>
+<button onclick="ask()">Ask</button><button onclick="logIt()">Save decision</button>
+<div id="o"></div>
+<script>
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+async function post(p,t){const r=await fetch(p,{method:"POST",body:JSON.stringify({text:t})});return r.json()}
+async function ask(){const o=document.getElementById("o");o.innerHTML="<div class=box>Thinking...</div>";const d=await post("/ask",document.getElementById("t").value);o.innerHTML="<div class='box no'><b>Without memory</b>\n"+esc(d["without"])+"</div><div class='box yes'><b>With memory</b>\n"+esc(d["with"])+"</div>"}
+async function logIt(){const o=document.getElementById("o");const d=await post("/log",document.getElementById("t").value);o.innerHTML="<div class='box yes'>"+esc(d.text)+"</div>"}
+</script></body></html>
